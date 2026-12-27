@@ -1,0 +1,12 @@
+cmake_minimum_required(VERSION 3.22)
+project(RayskipReverb VERSION 0.1.0 LANGUAGES C CXX)
+set(CMAKE_CXX_STANDARD 17)
+include(FetchContent)
+FetchContent_Declare(JUCE GIT_REPOSITORY https://github.com/juce-framework/JUCE.git GIT_TAG 8.0.4 GIT_SHALLOW ON)
+FetchContent_MakeAvailable(JUCE)
+juce_add_plugin(RayskipReverb COMPANY_NAME "RAYSKIP TV" PLUGIN_MANUFACTURER_CODE Rysk PLUGIN_CODE Rvrd
+  FORMATS VST3 AU PRODUCT_NAME "Reverb Regueton y Dembow")
+juce_add_binary_data(Assets SOURCES Resources/header.png)
+target_sources(RayskipReverb PRIVATE Source/PluginProcessor.cpp Source/PluginEditor.cpp)
+target_compile_definitions(RayskipReverb PUBLIC JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0)
+target_link_libraries(RayskipReverb PRIVATE Assets juce::juce_audio_utils juce::juce_dsp PUBLIC juce::juce_recommended_config_flags)
